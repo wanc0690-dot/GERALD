@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAN TECH | Tech Programs & Training</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #192540;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --whatsapp: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #25334d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 5.5rem 8% 3.5rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b1120;
+      padding: 0.8rem 1.7rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 8%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .count-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Program Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      width: fit-content;
+    }
+
+    .card h3 {
+      margin-bottom: 0.55rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.3rem;
+      white-space: pre-line;
+    }
+
+    .card-meta {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .wa-btn {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      background: var(--whatsapp);
+      color: #0b1120;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .delete-btn:hover {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 2.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 680px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .status-msg {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: #4ade80;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 8%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      nav a {
+        margin: 0 0.7rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">WAN <span>TECH</span></div>
+    <nav>
+      <a href="#programs">Programs</a>
+      <a href="#add-program">Add Program</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Practical Digital & Tech Training</div>
+    <h1>Build Your Future with <span>WAN TECH</span></h1>
+    <p>Explore hands-on tech programs, courses, and digital services designed to help you learn real skills and grow your career.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn">Explore Programs</a>
+      <a href="#add-program" class="btn btn-outline">+ Post a Program</a>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="section-header">
+      <div>
+        <h2>Our Tech Programs</h2>
+        <p class="subtitle">Browse, search, and enroll in programs currently offered by WAN TECH.</p>
+      </div>
+      <div class="count-pill" id="programCount">0 Programs</div>
+    </div>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search programs (e.g., Networking, Web, Cyber)..."
+      />
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Web Development">Web Development</button>
+        <button class="filter-btn" data-category="Networking">Networking</button>
+        <button class="filter-btn" data-category="Cybersecurity">Cybersecurity</button>
+        <button class="filter-btn" data-category="Data & AI">Data & AI</button>
+        <button class="filter-btn" data-category="Mobile Apps">Mobile Apps</button>
+        <button class="filter-btn" data-category="IT Support">IT Support</button>
+      </div>
+    </div>
+
+    <div class="grid" id="programGrid"></div>
+  </section>
+
+  <section id="add-program">
+    <h2>Add a New Program</h2>
+    <p class="subtitle" style="margin-bottom: 1.8rem;">Paste the details of any tech program you want to showcase on WAN TECH.</p>
+    <form class="form-box" id="programForm">
+      <div class="form-group">
+        <label for="title">Program Name</label>
+        <input type="text" id="title" placeholder="e.g., Full-Stack Web Development" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option>Web Development</option>
+            <option>Networking</option>
+            <option>Cybersecurity</option>
+            <option>Data & AI</option>
+            <option>Mobile Apps</option>
+            <option>IT Support</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration / Price (optional)</label>
+          <input type="text" id="duration" placeholder="e.g., 8 Weeks • 50,000 FCFA" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Describe what students will learn..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Post Program</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact WAN TECH</h2>
+    <p class="subtitle">Have questions about a program or want to register? Email us at <strong>contact@wantech.com</strong> or message us on WhatsApp from any program card above.</p>
+  </section>
+
+  <footer>
+    &copy; 2026 WAN TECH. All rights reserved.
+  </footer>
+
+  <script>
+    const API_URL = "/api/programs";
+    // Replace with your real WhatsApp number (country code + number, no + or spaces)
+    const WHATSAPP_NUMBER = "237675284981";
+
+    let allPrograms = [];
+    let selectedCategory = "All";
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    async function loadPrograms() {
+      try {
+        const res = await fetch(API_URL);
+        allPrograms = await res.json();
+        renderPrograms();
+      } catch (err) {
+        document.getElementById("programGrid").innerHTML =
+          "<div class='empty-state'>Could not load programs. Make sure your Node.js server is running.</div>";
+      }
+    }
+
+    function renderPrograms() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("programGrid");
+      const countEl = document.getElementById("programCount");
+
+      const filtered = allPrograms.filter((prog) => {
+        const matchesCategory = selectedCategory === "All" || prog.category === selectedCategory;
+        const matchesSearch =
+          prog.title.toLowerCase().includes(query) ||
+          prog.description.toLowerCase().includes(query) ||
+          prog.category.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Program" : "Programs"}`;
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          "<div class='empty-state'>No matching programs yet. Add your first program below or try another filter.</div>";
+        return;
+      }
+
+      filtered.forEach((prog) => {
+        const message = encodeURIComponent(`Hello WAN TECH! I'm interested in the "${prog.title}" program.`);
+        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${escapeHtml(prog.category)}</span>
+            <h3>${escapeHtml(prog.title)}</h3>
+            <p>${escapeHtml(prog.description)}</p>
+          </div>
+          <div>
+            <div class="card-meta">${escapeHtml(prog.duration || "Contact for details")}</div>
+            <div class="card-actions">
+              <a class="wa-btn" href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="delete-btn" onclick="deleteProgram(${prog.id})">Remove</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function deleteProgram(id) {
+      if (!confirm("Remove this program from WAN TECH?")) return;
+      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      loadPrograms();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderPrograms);
+
+    document.getElementById("categoryFilters").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedCategory = e.target.dataset.category;
+      renderPrograms();
+    });
+
+    document.getElementById("programForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.textContent = "";
+
+      const newProgram = {
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        duration: document.getElementById("duration").value.trim(),
+        description: document.getElementById("description").value.trim()
+      };
+
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newProgram)
+      });
+
+      if (res.ok) {
+        this.reset();
+        statusMsg.textContent = "Program posted successfully!";
+        await loadPrograms();
+        document.getElementById("programs").scrollIntoView({ behavior: "smooth" });
+      } else {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = "Could not post program. Please check your server.";
+      }
+    });
+
+    loadPrograms();
+  </script>
+
+</body>
+</html>
